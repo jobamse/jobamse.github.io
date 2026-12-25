@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai爆改视频_视频智能重制工具_老片修复短视频生成</title>
+<meta name="description" content="ai爆改视频平台提供AI视频重制、老片修复、短视频智能生成与一键换风格服务，覆盖创作者与品牌团队，快速产出可发布的爆改视频成品。">
+<meta name="keywords" content="ai爆改视频,视频智能重制,老片修复,短视频生成">
+<meta property="og:title" content="ai爆改视频_视频智能重制工具_老片修复短视频生成">
+<meta property="og:description" content="AI爆改视频服务：老片修复、风格迁移、字幕配音与一键成片，助创作者高效产出爆改视频。">
+<meta name="theme-color" content="#2f3fa8">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#2f3fa8;
+    --brand-2:#5b6ee1;
+    --brand-soft:#e8ecff;
+    --accent:#e9713a;
+    --ink:#161a2b;
+    --ink-2:#3c4460;
+    --line:#dde1ef;
+    --bg:#f6f7fc;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 28px rgba(28,36,86,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;font-size:100%}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{font-size:1.15rem;font-weight:800;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent))}
+  nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+  nav a{color:var(--ink-2);font-size:.95rem;padding:.35rem .1rem;position:relative;transition:color .2s}
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+  nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+  nav a[aria-current="true"]{color:var(--brand);font-weight:700}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;color:var(--brand);cursor:pointer}
+  /* hero */
+  .hero{
+    background:linear-gradient(135deg,#243088 0%,#3b4bc0 45%,#6a78e8 100%);
+    color:#fff;padding:4.2rem 0 4.6rem;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -55% 40%;height:420px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(233,113,58,.55),transparent 65%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;position:relative;z-index:1}
+  .hero h1{font-size:clamp(1.75rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 1rem;letter-spacing:.5px}
+  .hero p.lead{font-size:1.02rem;color:rgba(255,255,255,.88);margin:0 0 1.6rem;max-width:44ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;
+    padding:.78rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(233,113,58,.35)}
+  .btn-primary:hover{transform:translateY(-2px);color:#fff;box-shadow:0 12px 26px rgba(233,113,58,.45)}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;transform:translateY(-2px)}
+  .hero-visual{border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(10,16,60,.42);border:1px solid rgba(255,255,255,.25)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.2rem}
+  .hero-stats div strong{display:block;font-size:1.5rem;line-height:1.2}
+  .hero-stats div span{font-size:.82rem;color:rgba(255,255,255,.78)}
+  /* sections */
+  section{padding:4rem 0}
+  section:nth-of-type(even){background:#fff}
+  .sec-head{max-width:760px;margin-bottom:2.2rem}
+  .sec-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 .6rem;letter-spacing:.3px}
+  .sec-head p{color:var(--ink-2);margin:0;font-size:.98rem}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--brand);background:var(--brand-soft);padding:.25rem .75rem;border-radius:999px;margin-bottom:.8rem}
+  /* capability grid */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c3ccf5}
+  .card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;background:var(--brand-soft);color:var(--brand);margin-bottom:.9rem}
+  .card h3{margin:0 0 .5rem;font-size:1.06rem}
+  .card p{margin:0;font-size:.92rem;color:var(--ink-2)}
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:.45rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .chip:hover{border-color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .search{
+    flex:1 1 220px;min-width:180px;padding:.5rem .9rem;border:1px solid var(--line);
+    border-radius:999px;font-size:.9rem;color:var(--ink);background:#fff;
+  }
+  .search:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,63,168,.15)}
+  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
+  .work{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+  }
+  .work:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .work .thumb{aspect-ratio:16/10;overflow:hidden;background:#e8ecff}
+  .work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .work:hover .thumb img{transform:scale(1.06)}
+  .work .body{padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .work h3{margin:0;font-size:1rem}
+  .work p{margin:0;font-size:.88rem;color:var(--ink-2);flex:1}
+  .work .meta{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:#6a7392;border-top:1px dashed var(--line);padding-top:.7rem;margin-top:.3rem}
+  .like{
+    background:none;border:1px solid var(--line);border-radius:999px;padding:.22rem .7rem;
+    font-size:.8rem;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.3rem;align-items:center;
+    transition:all .2s;
+  }
+  .like:hover{border-color:var(--accent);color:var(--accent)}
+  .like[data-on="true"]{background:#fff2ea;border-color:var(--accent);color:var(--accent);font-weight:700}
+  .tag{font-size:.75rem;background:var(--brand-soft);color:var(--brand);padding:.15rem .55rem;border-radius:6px}
+  .empty-note{display:none;padding:1.4rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;position:relative;transition:border-color .2s,box-shadow .2s}
+  .step:hover{border-color:#c3ccf5;box-shadow:var(--shadow)}
+  .step::before{
+    counter-increment:s;content:counter(s,decimal-leading-zero);
+    font-size:1.6rem;font-weight:800;color:var(--brand-soft);
+    -webkit-text-stroke:1px var(--brand);display:block;margin-bottom:.4rem;line-height:1;
+  }
+  .step h3{margin:0 0 .45rem;font-size:1rem}
+  .step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+  /* quotes */
+  .quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+  blockquote{
+    margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+    border-radius:var(--radius);padding:1.3rem 1.4rem;
+  }
+  blockquote p{margin:0 0 .8rem;font-size:.93rem;color:var(--ink-2)}
+  blockquote cite{font-style:normal;font-size:.84rem;color:var(--brand);font-weight:700}
+  /* faq */
+  .faq{max-width:880px}
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;
+    padding:.9rem 1.2rem;transition:border-color .2s,box-shadow .2s;
+  }
+  .faq details[open]{border-color:#c3ccf5;box-shadow:var(--shadow)}
+  .faq summary{
+    cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";color:var(--brand);font-weight:700;transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{margin:.8rem 0 0;font-size:.92rem;color:var(--ink-2)}
+  /* contact */
+  .contact-panel{
+    display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+    background:linear-gradient(135deg,#243088,#4b59cf);color:#fff;border-radius:22px;
+    padding:2.6rem;box-shadow:0 20px 50px rgba(28,36,86,.28);
+  }
+  .contact-panel h2{margin:0 0 .8rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+  .contact-panel p{color:rgba(255,255,255,.86);font-size:.95rem;margin:0 0 1.2rem}
+  .contact-list{list-style:none;padding:0;margin:0;font-size:.92rem;color:rgba(255,255,255,.9)}
+  .contact-list li{padding:.35rem 0;display:flex;gap:.6rem}
+  form.contact-form{display:flex;flex-direction:column;gap:.8rem}
+  form.contact-form input,form.contact-form select,form.contact-form textarea{
+    width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.12);color:#fff;font-size:.92rem;font-family:inherit;
+  }
+  form.contact-form input::placeholder,form.contact-form textarea::placeholder{color:rgba(255,255,255,.65)}
+  form.contact-form input:focus,form.contact-form select:focus,form.contact-form textarea:focus{
+    outline:none;border-color:#fff;background:rgba(255,255,255,.2);
+  }
+  form.contact-form select option{color:var(--ink)}
+  /* footer */
+  footer.site{background:#131829;color:#b6bdd6;padding:3rem 0 1.6rem;font-size:.9rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+  footer.site h4{color:#fff;font-size:.92rem;margin:0 0 .9rem;letter-spacing:.5px}
+  footer.site ul{list-style:none;padding:0;margin:0}
+  footer.site li{padding:.28rem 0}
+  footer.site a{color:#b6bdd6}
+  footer.site a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid #262d44;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#8b93b0}
+  /* toast + top */
+  .toast{
+    position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .to-top{
+    position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 20px rgba(47,63,168,.4);
+  }
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{transform:translateY(-3px)}
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2rem}
+    .hero-visual{order:-1}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .contact-panel{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block}
+    nav ul{
+      position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+      background:#fff;border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 4vw;
+    }
+    nav ul.open{max-height:340px;padding:.6rem 4vw 1rem}
+    nav ul li{padding:.55rem 0;border-bottom:1px solid var(--line)}
+    nav ul li:last-child{border-bottom:none}
+    .navbar{position:relative}
+    section{padding:3rem 0}
+    .hero{padding:2.8rem 0 3.2rem}
+    .hero-stats{gap:1.2rem}
+    .foot-grid{grid-template-columns:1fr}
+    .contact-panel{padding:1.8rem}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"ai爆改视频",
+  "url":"https://example.com/ai-baogai-shipin",
+  "description":"AI视频重制与短视频智能生成平台，提供老片修复、风格迁移与一键成片服务。",
+  "foundingDate":"2023-04-18",
+  "areaServed":"CN",
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"客户服务",
+    "telephone":"+86-400-800-1234",
+    "email":"hello@example.com",
+    "availableLanguage":"zh-CN"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="ai爆改视频 首页"><span class="dot"></span>ai爆改视频</a>
+    <button class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="展开或收起导航">☰</button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#capability">核心能力</a></li>
+        <li><a href="#works">成片案例</a></li>
+        <li><a href="#flow">制作流程</a></li>
+        <li><a href="#voices">用户反馈</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>ai爆改视频，让旧素材重新长出新的观看理由</h1>
+        <p class="lead">从原片修复、画质增强到风格迁移与智能配音，ai爆改视频把素材库里的沉睡片段变成可直接发布的成片，适配短视频平台、品牌宣传与内容二次创作。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">查看成片案例</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12.6 万</strong><span>累计处理时长（分钟）</span></div>
+          <div><strong>38 类</strong><span>可迁移视觉风格</span></div>
+          <div><strong>4K/60fps</strong><span>最高输出规格</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=70" alt="创作者在剪辑台前处理ai爆改视频素材" width="900" height="600" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="capability">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">CORE CAPABILITY</span>
+        <h2>一条素材，多种爆改路径</h2>
+        <p>ai爆改视频并非简单滤镜。系统会先解析镜头的构图、运动与语义，再决定修复强度、风格方向与节奏重排方式，保证结果既新鲜又不失真。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ic" aria-hidden="true">◈</div>
+          <h3>老片智能修复</h3>
+          <p>针对划痕、噪点、抖动与褪色做逐帧处理，历史影像的细节得以还原，人物面部与文字标识清晰度明显提升。</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true">✦</div>
+          <h3>风格迁移与调色</h3>
+          <p>可在赛博霓虹、胶片质感、国风水墨、动画质感等方向之间切换，整体色调与光比随手一选即可成套输出。</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true">◉</div>
+          <h3>智能字幕与配音</h3>
+          <p>自动生成时间轴对齐的双语字幕，并可选择多种声线与语速，一次完成从画面到声音的爆改视频交付。</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true">⬗</div>
+          <h3>竖屏节奏重排</h3>
+          <p>识别画面主体重新构图，把横屏素材转成竖屏叙事，自动补上开场钩子与结尾引导，提高完播率。</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true">❖</div>
+          <h3>批量模板生产</h3>
+          <p>设定一次规范后，同系列素材可批量套用同一套参数，团队协作时版本统一、返工更少。</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true">◆</div>
+          <h3>合规内容校验</h3>
+          <p>输出前对字幕文案、画面元素做风险提示，帮助品牌与媒体机构控制发布前的审核成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">SELECTED WORKS</span>
+        <h2>近期 ai爆改视频 成片</h2>
+        <p>按场景筛选或直接搜索，查看不同素材经过重制后的呈现效果。每条成片都标注了处理方向与素材来源类型。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="成片筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="修复" aria-pressed="false">老片修复</button>
+        <button class="chip" data-filter="竖屏" aria-pressed="false">竖屏改编</button>
+        <button class="chip" data-filter="品牌" aria-pressed="false">品牌短片</button>
+        <button class="chip" data-filter="动画" aria-pressed="false">动画质感</button>
+        <input class="search" id="searchInput" type="search" placeholder="搜索成片关键词，如“夜景”“城市”" aria-label="搜索成片">
+      </div>
+
+      <div class="works" id="workList">
+        <article class="work" data-tags="修复 城市">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=700&q=70" alt="经过ai爆改视频修复的老城市街景画面" width="700" height="440" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">老片修复</span>
+            <h3>1994 年街景影像重生</h3>
+            <p>原始 8mm 胶片素材抖动严重，经稳定与降噪处理后色彩回到当年的温度。</p>
+            <div class="meta"><button class="like" data-on="false" type="button">♡ <span class="num">218</span></button><span>4 分 12 秒</span></div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="竖屏 夜景">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=70" alt="城市夜景素材改造成竖屏ai爆改视频的效果" width="700" height="440" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">竖屏改编</span>
+            <h3>城市夜景竖屏叙事</h3>
+            <p>横屏航拍素材重新构图，主体居中并加入节奏转折，适配移动端观看习惯。</p>
+            <div class="meta"><button class="like" data-on="false" type="button">♡ <span class="num">341</span></button><span>1 分 05 秒</span></div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="品牌 产品">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=70" alt="品牌短片在ai爆改视频中呈现的复古科技质感" width="700" height="440" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">品牌短片</span>
+            <h3>复古科技品牌片</h3>
+            <p>产品实拍叠加胶片颗粒与扫描线风格，形成统一的系列视觉语言。</p>
+            <div class="meta"><button class="like" data-on="false" type="button">♡ <span class="num">127</span></button><span>2 分 30 秒</span></div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="动画 人物">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=70" alt="真人素材转为动画质感的ai爆改视频人像" width="700" height="440" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">动画质感</span>
+            <h3>真人访谈转动画质感</h3>
+            <p>保留人物表情细节与口型节奏，转绘为插画风格，适合品牌故事讲述。</p>
+            <div class="meta"><button class="like" data-on="false" type="button">♡ <span class="num">286</span></button><span>3 分 18 秒</span></div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="修复 人物">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70" alt="家庭影像经ai爆改视频修复后的清晰画面" width="700" height="440" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">老片修复</span>
+            <h3>家庭录像修复计划</h3>
+            <p>破损帧补全与色彩还原，把抽屉里的旧磁带变成可长期保存的数字版本。</p>
+            <div class="meta"><button class="like" data-on="false" type="button">♡ <span class="num">402</span></button><span>6 分 44 秒</span></div>
+          </div>
+        </article>
+
+        <article class="work" data-tags="品牌 竖屏">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=70" alt="团队协作使用ai爆改视频批量生产短片的场景" width="700" height="440" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">批量模板</span>
+            <h3>十二支系列短片统一输出</h3>
+            <p>同一模板覆盖不同门店素材，字幕、片头与调色保持一致，交付周期压缩到两天。</p>
+            <div class="meta"><button class="like" data-on="false" type="button">♡ <span class="num">163</span></button><span>0 分 28 秒</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有匹配到成片，试试更换关键词或切换到「全部」。</p>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">WORKFLOW</span>
+        <h2>四步完成一次 ai爆改视频 制作</h2>
+        <p>流程尽量压缩决策点，让创作者把注意力放回内容本身，而不是反复试参数。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>上传与体检</h3>
+          <p>导入原始素材后自动检测分辨率、帧率、亮度与噪点水平，给出可执行的修复建议清单。</p>
+        </div>
+        <div class="step">
+          <h3>选择爆改方向</h3>
+          <p>从预设风格库挑选方向，或基于参考图生成新参数，系统同步给出预期效果对比。</p>
+        </div>
+        <div class="step">
+          <h3>预览与微调</h3>
+          <p>先生成低分辨率预览片段，逐段调整修复强度、字幕语速与剪辑节奏，直到满意。</p>
+        </div>
+        <div class="step">
+          <h3>导出与归档</h3>
+          <p>按平台规格输出多版本成片，同时保留工程参数，后续同系列内容可一键复用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FEEDBACK</span>
+        <h2>使用者的真实感受</h2>
+        <p>来自内容团队、地方媒体与个人创作者的实践反馈，覆盖日常发布与专项修复两类需求。</p>
+      </div>
+      <div class="quote-grid">
+        <blockquote>
+          <p>“我们频道每周要更新四条短片，ai爆改视频把原本两天的剪辑压缩到半天，最省心的是竖屏重排几乎不用再手动裁切。”</p>
+          <cite>—— 某生活频道内容主管</cite>
+        </blockquote>
+        <blockquote>
+          <p>“地方台的老档案影像画质一直上不来，做过一次批量修复后，历史专题片的可看性明显改善，观众留言也多了。”</p>
+          <cite>—— 区域媒体编导</cite>
+        </blockquote>
+        <blockquote>
+          <p>“个人创作者没那么多设备，靠风格迁移把普通手机素材做出胶片味，账号的视觉辨识度一下就建立起来了。”</p>
+          <cite>—— 短视频创作者</cite>
+        </blockquote>
+        <blockquote>
+          <p>“品牌片最怕风格不统一，批量模板让十二支门店短片看起来像同一个系列，客户一次就通过了。”</p>
+          <cite>—— 品牌设计团队</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于 ai爆改视频 的常见问题</h2>
+        <p>点击问题展开详细说明，如仍有疑问可在下方留下联系信息。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>ai爆改视频会改变原始素材的叙事内容吗</summary>
+          <p>不会凭空添加情节。系统只对已有画面做修复、调色、风格迁移与节奏重组，字幕与配音内容基于原有语音与画面信息生成，并支持人工校对后再导出。</p>
+        </details>
+        <details>
+          <summary>支持哪些素材格式与输出规格</summary>
+          <p>常见 MP4、MOV、MKV 等容器均可导入，画像最低支持 480p 素材，输出规格最高为 4K/60fps，同时可按平台要求导出 9:16、1:1 与 16:9 三种比例。</p>
+        </details>
+        <details>
+          <summary>老片修复能处理多严重的损伤</summary>
+          <p>对噪点、轻微划痕、亮度不均与帧抖动效果最稳定；遇到大面积缺损、严重糊帧或音频完全丢失的情况，系统会先给出可行性评估，建议部分重制而非强行补全。</p>
+        </details>
+        <details>
+          <summary>团队协作时如何保证风格统一</summary>
+          <p>可将一次成功的调色与字幕参数保存为模板，团队成员上传素材后直接套用，输出前的比对面板会显示与模板的偏差值，便于统一把控。</p>
+        </details>
+        <details>
+          <summary>成片能否用于商业发布</summary>
+          <p>使用自有或已获授权的原始素材进行 ai爆改视频 处理后，成片可用于商业发布；系统会在导出前对素材授权标记做提醒，帮助团队避免版权风险。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div>
+          <h2>聊聊你的素材与发布计划</h2>
+          <p>无论是个人账号的日常更新，还是机构的批量修复项目，都可以先做一次小范围试跑，再决定后续合作方式。</p>
+          <ul class="contact-list">
+            <li><span aria-hidden="true">☎</span><span>服务热线：400-800-1234（工作日 9:00–19:00）</span></li>
+            <li><span aria-hidden="true">✉</span><span>合作邮箱：hello@example.com</span></li>
+            <li><span aria-hidden="true">◎</span><span>响应时间：提交后 1 个工作日内回电</span></li>
+            <li><span aria-hidden="true">◷</span><span>试跑服务：提供 3 分钟素材免费体验</span></li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <label class="sr" for="cname" hidden>称呼</label>
+          <input id="cname" name="name" type="text" placeholder="您的称呼" required>
+          <input id="cphone" name="phone" type="tel" placeholder="联系电话" required>
+          <select id="ctype" name="type" aria-label="需求类型">
+            <option value="老片修复">老片修复</option>
+            <option value="竖屏改编">竖屏改编</option>
+            <option value="品牌短片">品牌短片</option>
+            <option value="批量模板">批量模板</option>
+          </select>
+          <textarea id="cmsg" name="message" rows="3" placeholder="简单描述素材情况与发布计划"></textarea>
+          <button class="btn btn-primary" type="submit">提交需求</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>ai爆改视频</h4>
+        <p style="margin:0;color:#9aa2bf">专注视频智能重制与短视频生成，让旧素材重新获得传播价值。覆盖老片修复、风格迁移与批量成片等场景。</p>
+      </div>
+      <div>
+        <h4>服务能力</h4>
+        <ul>
+          <li><a href="#capability">老片智能修复</a></li>
+          <li><a href="#capability">风格迁移与调色</a></li>
+          <li><a href="#capability">智能字幕与配音</a></li>
+          <li><a href="#capability">批量模板生产</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#works">成片案例</a></li>
+          <li><a href="#flow">制作流程</a></li>
+          <li><a href="#voices">用户反馈</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与支持</h4>
+        <ul>
+          <li>400-800-1234</li>
+          <li>hello@example.com</li>
+          <li><a href="#contact">在线提交需求</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ai爆改视频 · 视频智能重制服务</span>
+      <span>关键词：ai爆改视频｜视频智能重制｜老片修复｜短视频生成</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  var navList = mainNav.querySelector('ul');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可直接分享');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制，可直接分享'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 成片筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var works = Array.prototype.slice.call(document.querySelectorAll('#workList .work'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    works.forEach(function(w){
+      var tags = w.getAttribute('data-tags') || '';
+      var text = w.textContent.toLowerCase() + ' ' + tags.toLowerCase();
+      var matchFilter = (currentFilter === 'all') || tags.indexOf(currentFilter) > -1;
+      var matchQuery = !q || text.indexOf(q) > -1;
+      var show = matchFilter && matchQuery;
+      w.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible ? 'none' : 'block';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      currentFilter = c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞数变化 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      var on = btn.getAttribute('data-on') === 'true';
+      if(on){ n = n - 1; btn.setAttribute('data-on','false'); btn.firstChild.nodeValue = '♡ '; }
+      else { n = n + 1; btn.setAttribute('data-on','true'); btn.firstChild.nodeValue = '♥ '; }
+      numEl.textContent = n;
+    });
+  });
+
+  /* 表单反馈 */
+  var form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cname').value.trim();
+    var phone = document.getElementById('cphone').value.trim();
+    if(!name || !phone){
+      showToast('请填写称呼与联系电话');
+      return;
+    }
+    form.reset();
+    showToast('需求已提交，我们会在 1 个工作日内联系您');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 导航高亮 */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = '#' + en.target.id;
+          navLinks.forEach(function(a){
+            if(a.getAttribute('href') === id){ a.setAttribute('aria-current','true'); }
+            else { a.removeAttribute('aria-current'); }
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
