@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>果冻小姐pudding_手工果冻甜品店_果冻小姐pudding礼盒</title>
+<meta name="description" content="果冻小姐pudding是主打手工果冻与甜品礼盒的品牌，提供水果果冻、低糖布丁、节日礼盒定制与甜品店沙龙体验，口感细腻颜值清新。">
+<meta name="keywords" content="果冻小姐pudding,手工果冻,果冻甜品,甜品礼盒">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="果冻小姐pudding_手工果冻甜品店_果冻小姐pudding礼盒">
+<meta property="og:description" content="果冻小姐pudding以当季水果与低糖配方制作手工果冻甜品，支持礼盒定制、门店体验与线上订购。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.jellypudding.example/">
+<style>
+:root{
+  --brand:#e8577a;
+  --brand-deep:#b83a5c;
+  --brand-soft:#fdeef2;
+  --accent:#3aa7a0;
+  --accent-soft:#e6f5f4;
+  --ink:#2c2a33;
+  --ink-2:#5b5866;
+  --line:#ece9ef;
+  --bg:#fbfafc;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(184,58,92,.08);
+  --shadow-hover:0 16px 40px rgba(184,58,92,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.01em;}
+h2{font-size:1.75rem;}
+h3{font-size:1.15rem;}
+p{margin:0 0 1em;}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-size:1.15rem;font-weight:800;color:var(--brand-deep);
+  letter-spacing:.02em;display:flex;align-items:center;gap:.45rem;
+  white-space:nowrap;
+}
+.logo:hover{text-decoration:none;}
+.logo-dot{
+  width:.9rem;height:.9rem;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffb3c6,var(--brand));
+  box-shadow:0 0 0 3px var(--brand-soft);
+  flex:0 0 auto;
+}
+.nav{display:flex;align-items:center;gap:.2rem;}
+.nav a{
+  padding:.5rem .8rem;border-radius:999px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:.25s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;}
+.nav a:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.nav-toggle{
+  display:none;
+  background:var(--brand-soft);border:1px solid #f6dbe4;color:var(--brand-deep);
+  border-radius:12px;padding:.5rem .8rem;font-size:.95rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 500px at 85% -10%,#ffe3ec 0%,transparent 60%),
+    radial-gradient(900px 420px at 0% 110%,#dff3f1 0%,transparent 60%),
+    linear-gradient(180deg,#fff9fb 0%,var(--bg) 100%);
+  padding:clamp(2rem,6vw,4.5rem) 0 clamp(2.5rem,5vw,4rem);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+.eyebrow{
+  display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.12em;
+  color:var(--accent);background:var(--accent-soft);
+  padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:.5em;}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.hero-lead{font-size:1.02rem;color:var(--ink-2);max-width:34em;}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:.97rem;
+  cursor:pointer;border:1px solid transparent;transition:.25s;text-decoration:none;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#ff7f9e);color:#fff;box-shadow:0 8px 20px rgba(232,87,122,.32);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(232,87,122,.42);text-decoration:none;}
+.btn-primary:focus-visible{outline:3px solid #ffd0dd;outline-offset:2px;}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep);text-decoration:none;}
+.btn-ghost:focus-visible{outline:3px solid var(--brand-soft);outline-offset:2px;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem;}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2;}
+.stat span{font-size:.86rem;color:var(--ink-2);}
+.hero-media{
+  border-radius:26px;overflow:hidden;box-shadow:var(--shadow-hover);
+  border:6px solid #fff;background:#fff;
+}
+.hero-media img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,4rem) 0;}
+.sec-head{max-width:44em;margin-bottom:1.8rem;}
+.sec-head p{color:var(--ink-2);}
+.divider{height:1px;background:var(--line);margin:0;border:0;}
+
+/* intro cards */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#f7d6e0;}
+.card .ico{
+  width:2.6rem;height:2.6rem;border-radius:14px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-size:1.2rem;font-weight:800;margin-bottom:.9rem;
+}
+.card h3{margin-bottom:.4em;}
+.card p{color:var(--ink-2);font-size:.95rem;margin:0;}
+
+/* filter + products */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;
+}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.45rem 1rem;font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:.22s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-deep);}
+.tag:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(232,87,122,.28);}
+.search-box{position:relative;flex:1 1 240px;max-width:320px;}
+.search-box input{
+  width:100%;padding:.7rem 1rem .7rem 2.4rem;border-radius:999px;
+  border:1px solid var(--line);font-size:.94rem;font-family:inherit;color:var(--ink);
+  background:#fff;transition:.22s;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);}
+.search-box::before{
+  content:"⌕";position:absolute;left:.9rem;top:50%;transform:translateY(-50%);
+  color:var(--ink-2);font-size:1.05rem;
+}
+.filter-note{font-size:.88rem;color:var(--ink-2);margin:-.6rem 0 1.2rem;min-height:1.4em;}
+
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.35rem;}
+.product{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .3s,box-shadow .3s;
+}
+.product:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+.product-media{position:relative;aspect-ratio:4/3;background:#f7f5f9;overflow:hidden;}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.product:hover .product-media img{transform:scale(1.06);}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.94);
+  color:var(--brand-deep);font-size:.78rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;
+  border:1px solid #f6dbe4;
+}
+.product-body{padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1;}
+.product-body h3{font-size:1.02rem;margin-bottom:.3em;}
+.product-body p{font-size:.9rem;color:var(--ink-2);margin:0 0 .9rem;flex:1;}
+.product-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;}
+.price{color:var(--brand-deep);font-weight:800;font-size:1rem;}
+.like-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.35rem .75rem;font-size:.85rem;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:.22s;font-family:inherit;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+.like-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.like-btn[aria-pressed="true"]{background:var(--brand-soft);border-color:#f4c3d2;color:var(--brand-deep);}
+.like-btn .heart{transition:transform .25s;}
+.like-btn[aria-pressed="true"] .heart{transform:scale(1.2);}
+
+/* craft / story */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+.split .media{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:5px solid #fff;}
+.split .media img{aspect-ratio:5/4;object-fit:cover;width:100%;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.2rem;padding:0;list-style:none;}
+.chips li{
+  background:var(--accent-soft);color:#23706b;font-size:.85rem;font-weight:700;
+  padding:.32rem .8rem;border-radius:999px;
+}
+.quote{
+  border-left:4px solid var(--brand);background:var(--brand-soft);
+  padding:1rem 1.2rem;border-radius:0 14px 14px 0;color:var(--ink-2);font-size:.95rem;
+  margin:1.2rem 0 0;
+}
+
+/* timeline */
+.timeline{position:relative;margin-top:1.4rem;padding-left:1.6rem;}
+.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line);}
+.timeline-item{position:relative;margin-bottom:1.4rem;}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.42rem;top:.45rem;width:.7rem;height:.7rem;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);
+}
+.timeline-item h3{margin-bottom:.15em;font-size:1rem;}
+.timeline-item span{font-size:.82rem;color:var(--accent);font-weight:700;letter-spacing:.05em;}
+.timeline-item p{font-size:.93rem;color:var(--ink-2);margin:.35rem 0 0;}
+
+/* faq */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;margin-top:1.2rem;}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:.9rem 1.2rem;transition:border-color .25s;
+}
+details[open]{border-color:#f4c3d2;box-shadow:var(--shadow);}
+summary{
+  cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"＋";color:var(--brand);font-weight:800;transition:transform .25s;}
+details[open] summary::after{content:"－";}
+summary:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:6px;}
+details p{margin:.7rem 0 .2rem;color:var(--ink-2);font-size:.94rem;}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;}
+.contact-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+}
+.contact-item h3{font-size:.98rem;color:var(--brand-deep);margin-bottom:.35em;}
+.contact-item p{margin:0;color:var(--ink-2);font-size:.92rem;}
+.copy-row{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap;}
+.small-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem .9rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.22s;
+}
+.small-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+.small-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.small-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:#bfe4e1;color:#23706b;}
+
+/* footer */
+.site-footer{background:#2c2a33;color:#cfccd6;padding:2.6rem 0 1.6rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .8em;}
+.site-footer a{color:#cfccd6;font-size:.93rem;}
+.site-footer a:hover{color:#ffb3c6;text-decoration:none;}
+.footer-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.45rem;}
+.footer-brand p{font-size:.92rem;color:#a8a4b4;max-width:30em;}
+.footer-bottom{
+  border-top:1px solid #3d3a48;margin-top:1.8rem;padding-top:1.1rem;
+  font-size:.85rem;color:#9a96a8;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#2c2a33;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 10px 24px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(232,87,122,.4);opacity:0;pointer-events:none;transition:.3s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-deep);}
+.to-top:focus-visible{outline:3px solid #ffd0dd;outline-offset:2px;}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-media{order:-1;}
+  .split{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  h2{font-size:1.45rem;}
+  .nav-toggle{display:inline-flex;}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:.15rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4%;box-shadow:0 14px 24px rgba(44,42,51,.08);
+    display:none;
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.75rem .9rem;border-radius:12px;}
+  .hero{padding-top:1.6rem;}
+  .hero-stats{gap:1.1rem;}
+  .stat b{font-size:1.28rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+  .search-box{max-width:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="果冻小姐pudding 首页">
+      <span class="logo-dot" aria-hidden="true"></span>果冻小姐pudding
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#story">品牌故事</a>
+      <a href="#products">手工果冻</a>
+      <a href="#craft">工艺与原料</a>
+      <a href="#news">新鲜动态</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact">到店与订购</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">手工果冻 · 低糖配方 · 当季鲜果</span>
+        <h1 id="hero-title">果冻小姐pudding，把<em>清透</em>的甜装进每一口</h1>
+        <p class="hero-lead">果冻小姐pudding是一间专注手工果冻与布丁甜品的原创品牌。我们坚持小批量熬煮、当季水果现切入模，用更清爽的糖度与更细腻的胶质，做出入口即化又不甜腻的果冻体验。无论是一枚日常小甜品，还是送礼用的甜品礼盒，都认真对待。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#products">看看本周果冻</a>
+          <a class="btn btn-ghost" href="#contact">预约到店体验</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>12 年</b><span>果冻甜品研发经验</span></div>
+          <div class="stat"><b>38 款</b><span>在售手工果冻与布丁</span></div>
+          <div class="stat"><b>4.9 分</b><span>门店与线上综合口碑</span></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80" alt="果冻小姐pudding 的透明水果果冻与布丁甜品摆盘" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="story-title">品牌故事：从一间小厨房到果冻小姐pudding</h2>
+        <p>我们相信甜品不该只是糖分的堆叠。果冻小姐pudding从一间不足二十平方米的小厨房起步，把“清透、清爽、清甜”当成三条底线，慢慢长成了今天被许多人记住的手工果冻品牌。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">壹</div>
+          <h3>小批量熬煮</h3>
+          <p>每批果冻控制在有限的份数内完成，从果肉处理到灌模冷却都在当天完成，避免长时间存放带来的口感衰减，让果冻保持应有的弹性与光泽。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">贰</div>
+          <h3>当季水果优先</h3>
+          <p>果冻小姐pudding按季节更新水果清单，草莓、荔枝、青提、蜜桃轮流登场，尽量选用成熟度合适的鲜果，让果冻的风味来自水果本身。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">叁</div>
+          <h3>更克制的甜度</h3>
+          <p>我们反复调整糖与果酸的比例，在保留果香的前提下降低甜腻感，做成一款可以天天吃的果冻甜品，也让甜品礼盒更适合送给长辈与同事。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="products-title">手工果冻与布丁系列</h2>
+        <p>用标签或搜索框快速找到想要的口感。所有产品均由果冻小姐pudding当日制作，可到店自取，也可线上订购后冷链配送。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tags" role="group" aria-label="产品标签筛选">
+          <button class="tag" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="tag" data-tag="水果果冻" aria-pressed="false">水果果冻</button>
+          <button class="tag" data-tag="布丁" aria-pressed="false">布丁</button>
+          <button class="tag" data-tag="低糖" aria-pressed="false">低糖</button>
+          <button class="tag" data-tag="礼盒" aria-pressed="false">礼盒</button>
+        </div>
+        <div class="search-box">
+          <label class="sr-only" for="searchInput">搜索果冻甜品</label>
+          <input id="searchInput" type="search" placeholder="搜索：荔枝、青提、礼盒…" autocomplete="off">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">共 8 款甜品，当前显示全部。</p>
+
+      <div class="product-grid" id="productGrid">
+
+        <article class="product" data-tags="水果果冻,低糖" data-name="荔枝玫瑰果冻">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1509803874385-db7c23652552?auto=format&fit=crop&w=600&q=80" alt="果冻小姐pudding 荔枝玫瑰透明果冻" width="600" height="450" loading="lazy">
+            <span class="badge">当季主打</span>
+          </div>
+          <div class="product-body">
+            <h3>荔枝玫瑰果冻</h3>
+            <p>去核荔枝果肉加少量玫瑰露，清甜不腻，透明胶体里能看见完整果肉。</p>
+            <div class="product-foot">
+              <span class="price">¥ 28</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="count">128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-tags="水果果冻" data-name="青提水晶果冻">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=600&q=80" alt="果冻小姐pudding 青提水晶果冻杯" width="600" height="450" loading="lazy">
+            <span class="badge">人气单品</span>
+          </div>
+          <div class="product-body">
+            <h3>青提水晶果冻</h3>
+            <p>整颗青提对半切开，果酸清爽，弹韧度适中，冷藏后风味更明显。</p>
+            <div class="product-foot">
+              <span class="price">¥ 26</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="count">96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-tags="布丁,低糖" data-name="香草焦糖布丁">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" alt="果冻小姐pudding 香草焦糖布丁" width="600" height="450" loading="lazy">
+            <span class="badge">经典款</span>
+          </div>
+          <div class="product-body">
+            <h3>香草焦糖布丁</h3>
+            <p>天然香草籽入奶，焦糖微苦平衡甜度，质地细腻，勺子轻压即化。</p>
+            <div class="product-foot">
+              <span class="price">¥ 24</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="count">203</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-tags="水果果冻,礼盒" data-name="四色果冻礼盒">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1582716401301-b2407dc7563d?auto=format&fit=crop&w=600&q=80" alt="果冻小姐pudding 四色水果果冻礼盒包装" width="600" height="450" loading="lazy">
+            <span class="badge">送礼推荐</span>
+          </div>
+          <div class="product-body">
+            <h3>四色果冻礼盒</h3>
+            <p>草莓、蜜桃、青提、葡萄四款组合，配手提纸盒与冰袋，适合节日与探访。</p>
+            <div class="product-foot">
+              <span class="price">¥ 118</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="count">187</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-tags="布丁,礼盒" data-name="焦糖布丁六入装">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="果冻小姐pudding 焦糖布丁六入装礼盒" width="600" height="450" loading="lazy">
+            <span class="badge">办公室分享</span>
+          </div>
+          <div class="product-body">
+            <h3>焦糖布丁六入装</h3>
+            <p>独立小杯包装，便于携带与分送，冷藏状态下口感最稳定。</p>
+            <div class="product-foot">
+              <span class="price">¥ 132</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="count">74</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-tags="水果果冻,低糖" data-name="蜜桃乌龙果冻">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80" alt="果冻小姐pudding 蜜桃乌龙果冻" width="600" height="450" loading="lazy">
+            <span class="badge">低糖</span>
+          </div>
+          <div class="product-body">
+            <h3>蜜桃乌龙果冻</h3>
+            <p>乌龙茶汤做底，蜜桃果肉增香，茶感回甘，甜度明显低于常规果冻。</p>
+            <div class="product-foot">
+              <span class="price">¥ 27</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="count">151</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-tags="布丁" data-name="草莓牛乳布丁">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=600&q=80" alt="果冻小姐pudding 草莓牛乳布丁" width="600" height="450" loading="lazy">
+            <span class="badge">限季</span>
+          </div>
+          <div class="product-body">
+            <h3>草莓牛乳布丁</h3>
+            <p>草莓果泥与牛乳慢火融合，粉色调来自果肉本身，口感绵密。</p>
+            <div class="product-foot">
+              <span class="price">¥ 29</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="count">112</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-tags="礼盒,低糖" data-name="轻糖双味果冻组合">
+          <div class="product-media">
+            <img src="https://images.unsplash.com/photo-1517093157656-b9eccef91cb1?auto=format&fit=crop&w=600&q=80" alt="果冻小姐pudding 轻糖双味果冻组合装" width="600" height="450" loading="lazy">
+            <span class="badge">轻负担</span>
+          </div>
+          <div class="product-body">
+            <h3>轻糖双味果冻组合</h3>
+            <p>荔枝与青提双味组合，糖度更克制，适合日常随身携带的小份甜品。</p>
+            <div class="product-foot">
+              <span class="price">¥ 52</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="count">63</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="craft" aria-labelledby="craft-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="craft-title">工艺与原料：让果冻保持“清透”的坚持</h2>
+        <p>果冻小姐pudding的做法看起来简单，实际上每一步都影响最终的口感。水果要先按酸度与含水量分级，再决定切块大小；胶体需要准确配比并充分静置，才能在脱模时保持完整轮廓；冷却环境的温度与时间决定透明度与弹性。我们的每一次调整，都围绕这三个环节展开。</p>
+        <ul class="chips">
+          <li>当季直采水果</li>
+          <li>低温慢熬胶体</li>
+          <li>小批次灌模</li>
+          <li>当日制作当日售</li>
+          <li>冷链配送</li>
+        </ul>
+        <p class="quote">“果冻的好，不在甜，而在咬下去那一瞬间的清爽与弹性。我们更愿意把糖让给水果，把时间让给工艺。”——果冻小姐pudding主理人</p>
+      </div>
+      <figure class="media">
+        <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=800&q=80" alt="果冻小姐pudding 制作果冻时的原料与模具" width="800" height="640" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="news-title">新鲜动态：冬季果冻与甜品礼盒上新</h2>
+        <p>门店与线上同步更新，欢迎关注当季新品与限量组合。</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <span>2026.12</span>
+          <h3>冬季蜜桃乌龙果冻回归</h3>
+          <p>冰镇乌龙茶汤搭配蜜桃果肉，甜度下调，适合年末聚餐后的清爽收尾。门店每日限量供应。</p>
+        </article>
+        <article class="timeline-item">
+          <span>2026.12</span>
+          <h3>节日甜品礼盒开启预订</h3>
+          <p>四色果冻礼盒与焦糖布丁六入装支持提前预订，可备注贺卡内容，配送范围覆盖市区及周边。</p>
+        </article>
+        <article class="timeline-item">
+          <span>2026.11</span>
+          <h3>果冻小姐pudding 周末体验课</h3>
+          <p>两小时手工果冻体验，从选果到灌模完整参与，适合亲子与朋友同行，成品可带走。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">常见问答</h2>
+        <p>关于果冻小姐pudding的保存、配送与体验安排，这里集中解答。</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>果冻小姐pudding的果冻能保存多久？</summary>
+          <p>水果果冻建议冷藏保存并在 48 小时内食用完毕；布丁类为 72 小时。包装上均有制作日期，超出建议时间会影响弹性与风味。</p>
+        </details>
+        <details>
+          <summary>甜品礼盒可以定制内容吗？</summary>
+          <p>可以。礼盒口味可按店内当季在售款自由组合，也可在满盒基础上添加贺卡与小卡说明，节假日请提前两天下单。</p>
+        </details>
+        <details>
+          <summary>低糖果冻到底有多低糖？</summary>
+          <p>低糖系列的糖度较常规款明显下调，甜味主要来自水果本身，整体更清爽。具体糖度随果材季节略有浮动，可到店询问当日批次。</p>
+        </details>
+        <details>
+          <summary>可以预约到店体验手工制作吗？</summary>
+          <p>可以。周末设有手工果冻体验课，需提前预约名额，包含原料、模具与操作指导，成品可打包带走。</p>
+        </details>
+        <details>
+          <summary>如何联系果冻小姐pudding订购？</summary>
+          <p>可通过门店电话、预约电话或线上渠道下单，支持到店自取与冷链配送，配送时间以当日排单为准。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="contact-title">到店与订购</h2>
+        <p>果冻小姐pudding门店与体验空间欢迎提前预约，节假日建议错峰到店。</p>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-item">
+          <h3>门店地址</h3>
+          <p>甜心街 18 号 2 楼（近地铁三号线甜心街站 A 口）</p>
+          <div class="copy-row">
+            <button class="small-btn" type="button" data-copy="甜心街 18 号 2 楼（近地铁三号线甜心街站 A 口）">复制地址</button>
+          </div>
+        </article>
+        <article class="contact-item">
+          <h3>营业时间</h3>
+          <p>每日 10:30 – 20:30，周四为产品研发日，仅提供线上预订与自取。</p>
+        </article>
+        <article class="contact-item">
+          <h3>预约与订购</h3>
+          <p>电话：400-800-1818　线上订购支持次日配送</p>
+          <div class="copy-row">
+            <button class="small-btn" type="button" data-copy="400-800-1818">复制电话</button>
+            <button class="small-btn" type="button" data-copy="https://www.jellypudding.example/">复制链接</button>
+            <button class="small-btn" type="button" id="favToggle" aria-pressed="false">收藏本页</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>果冻小姐pudding</h4>
+        <p>手工果冻与布丁甜品品牌，坚持小批量制作、当季水果与克制甜度，为日常与送礼提供清爽的果冻甜品选择。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul class="footer-links">
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#products">手工果冻</a></li>
+          <li><a href="#craft">工艺与原料</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <ul class="footer-links">
+          <li><a href="#contact">到店与订购</a></li>
+          <li><a href="#products">甜品礼盒</a></li>
+          <li><a href="#news">新品动态</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 果冻小姐pudding 版权所有</span>
+      <span>手工果冻 · 果冻甜品 · 甜品礼盒</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.jellypudding.example/#website",
+      "name":"果冻小姐pudding",
+      "url":"https://www.jellypudding.example/",
+      "inLanguage":"zh-CN",
+      "description":"果冻小姐pudding，手工果冻与布丁甜品品牌，提供水果果冻、低糖布丁与甜品礼盒定制。"
+    },
+    {
+      "@type":"Brand",
+      "@id":"https://www.jellypudding.example/#brand",
+      "name":"果冻小姐pudding",
+      "description":"主打手工果冻、布丁甜品的原创品牌，坚持小批量制作与当季水果。",
+      "url":"https://www.jellypudding.example/"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 产品筛选与搜索 */
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var grid = document.getElementById('productGrid');
+  var products = Array.prototype.slice.call(grid.querySelectorAll('.product'));
+  var searchInput = document.getElementById('searchInput');
+  var filterNote = document.getElementById('filterNote');
+  var currentTag = '全部';
+
+  function applyFilter(){
+    var keyword = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    products.forEach(function(p){
+      var tagList = (p.getAttribute('data-tags') || '').split(',');
+      var nameText = ((p.getAttribute('data-name') || '') + ' ' + p.textContent).toLowerCase();
+      var tagOK = (currentTag === '全部') || tagList.indexOf(currentTag) !== -1;
+      var keyOK = (keyword === '') || nameText.indexOf(keyword) !== -1;
+      var show = tagOK && keyOK;
+      p.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    filterNote.textContent = '共 ' + products.length + ' 款甜品，当前显示 ' + shown + ' 款' + (currentTag === '全部' ? '' : '（标签：' + currentTag + '）') + (keyword ? '（搜索：' + searchInput.value.trim() + '）' : '') + '。';
+    if(shown === 0){
+      filterNote.textContent = '没有找到匹配的果冻甜品，试试其他关键词或切换全部标签。';
+    }
+  }
+
+  tags.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentTag = btn.getAttribute('data-tag');
+      tags.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 180);
+  });
+
+  /* 点赞状态与数字变化 */
+  Array.prototype.slice.call(document.querySelectorAll('.like-btn')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var countEl = btn.querySelector('.count');
+      var heartEl = btn.querySelector('.heart');
+      var num = parseInt(countEl.textContent, 10) || 0;
+      if(pressed){
+        countEl.textContent = String(num - 1);
+        btn.setAttribute('aria-pressed','false');
+        heartEl.textContent = '♡';
+      }else{
+        countEl.textContent = String(num + 1);
+        btn.setAttribute('aria-pressed','true');
+        heartEl.textContent = '♥';
+        showToast('已记录你的喜欢，谢谢支持果冻小姐pudding');
+      }
+    });
+  });
+
+  /* 复制按钮 */
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      var done = function(){
+        showToast('已复制：' + text);
+        btn.setAttribute('aria-pressed','true');
+        setTimeout(function(){ btn.removeAttribute('aria-pressed'); }, 1600);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+      }else{
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){ showToast('复制失败，请手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 收藏状态切换 */
+  var favToggle = document.getElementById('favToggle');
+  favToggle.addEventListener('click', function(){
+    var pressed = favToggle.getAttribute('aria-pressed') === 'true';
+    favToggle.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+    showToast(pressed ? '已取消收藏本页' : '已收藏果冻小姐pudding首页');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
